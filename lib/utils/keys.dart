@@ -1,0 +1,4 @@
+class AppConfig{
+  static const supabseUrl= 'https://vksgicuigftdssneiytc.supabase.co';
+   static const key= 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrc2dpY3VpZ2Z0ZHNzbmVpeXRjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA2OTk0OTAsImV4cCI6MjA3NjI3NTQ5MH0.vpBbDByoKWOJH1piTlBHI6MQ1r8ug5L7YhiN2mZpwfw';
+}

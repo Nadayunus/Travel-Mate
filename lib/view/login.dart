@@ -20,20 +20,20 @@ class _LoginState extends State<Login> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
-  // @override
-  // void initState(){
-  //   super.initState();
-  //  setNotificationListener();
-  // }
-  // void setNotificationListener() {
-  //   FirebaseMessaging.onMessage.listen((RemoteMessage message){
-  //     if(message.notification!=null){
-  //       NotificationUtils.showNotificationPopup(context, message.notification!.title?? 'Travel update', message.notification!.body?? '');
-  //     }
-  //   });
-  // }
   @override
-  Widget build(BuildContext context) {
+  void initState(){
+    super.initState();
+   setNotificationListener();
+  }
+  void setNotificationListener() {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message){
+      if(message.notification!=null){
+        NotificationUtils.showNotificationPopup(context, message.notification!.title?? 'Travel update', message.notification!.body?? '');
+      }
+    });
+  }
+  @override
+  Widget build(BuildContext context){
     return Scaffold(
       body: Stack(
         children: [
@@ -129,56 +129,24 @@ class _LoginState extends State<Login> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 50, vertical: 15),
                           ),
-                     
                         onPressed: () async{
                             String? token=await NotificationService.getToken();
                             print('TOKEN : $token');
-  String email = emailController.text.trim();
-  String password = passwordController.text.trim();
-
-  if (email.isEmpty || password.isEmpty) {
-    // Show a message if fields are empty
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("Please fill in all fields."),
-        backgroundColor: Colors.redAccent,
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-    return; // stop here, don't go to next page
-  }
-
-  // Proceed to login only if both fields are filled
-  final authController = Provider.of<AuthController>(context, listen: false);
-  authController.login(email, password, context);
-
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(builder: (context) => HomeScreen()),
-  );
-},
-  // onPressed: () async {
-  //   print("🧪 Testing notifications...");
-    
-  //   // Test 1: Check current token
-  //   String? token = await FirebaseMessaging.instance.getToken();
-  //   print("Current Token: $token");
-    
-  //   // Test 2: Check permission status
-  //   NotificationSettings settings = await FirebaseMessaging.instance.getNotificationSettings();
-  //   print("Permission Status: ${settings.authorizationStatus}");
-    
-  //   // Test 3: Manual test - show a local notification
-  //   ScaffoldMessenger.of(context).showSnackBar(
-  //     SnackBar(
-  //       content: Text('🔔 If you see this, notifications should work!'),
-  //       backgroundColor: Colors.green,
-  //     ),
-  //   );
-    
-  //   print("✅ Test completed - check console for details");
-  // },
-
+                          String email = emailController.text.trim();
+                          String password = passwordController.text.trim();
+                          if (email.isEmpty || password.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text("Please fill in all fields."),
+                                backgroundColor: Colors.redAccent,
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                             );
+                            return;
+                           }
+                 final authController = Provider.of<AuthController>(context, listen: false);
+                     authController.login(email, password, context);
+                    Navigator.pushReplacement(context,MaterialPageRoute(builder: (context) => HomeScreen()));},
                        child: const Text(
                           "Login",
                           style: TextStyle(

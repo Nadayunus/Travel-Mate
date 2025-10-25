@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:travel_app_demo/view/home.dart';
 import 'package:travel_app_demo/widgets/custom_inputfield.dart';
@@ -88,17 +89,17 @@ class _UploadScreenState extends State<UploadScreen> {
     return Scaffold(
       backgroundColor:const Color.fromARGB(255, 247, 242, 237),
       appBar: AppBar(
-        title: const Text(
-          'Add New Place',
-          style: TextStyle(
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black87,
+        backgroundColor: const Color(0xFFF7F5F2),
         elevation: 0,
+        centerTitle: true,
+        title: Text(
+          "Add New Place",
+          style: GoogleFonts.tiroKannada(
+            fontSize: 22,
+            color: Colors.black,
+            fontWeight: FontWeight.bold
+          )
+        ),
       ),
       body: isSubmit
           ? const Center(
